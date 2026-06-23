@@ -1,0 +1,20 @@
+{
+  "name": "@flyfish-dev/quicklook-viewer-assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "sync:web-iife": "node scripts/sync-web-iife.mjs"
+  },
+  "dependencies": {
+    "@file-viewer/core": "2.1.0",
+    "@file-viewer/web": "2.0.8",
+    "@file-viewer/preset-lite": "2.1.0",
+    "@file-viewer/preset-office": "2.1.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.16",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,24 @@
+name: windows
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Bootstrap WebView2
+        shell: pwsh
+        run: ./scripts/bootstrap-webview2.ps1
+      - name: Configure
+        shell: pwsh
+        run: cmake -S native -B build/native -A x64 -DWEBVIEW2_NUGET_PATH="$PWD/.deps/Microsoft.Web.WebView2"
+      - name: Build
+        shell: pwsh
+        run: cmake --build build/native --config Release

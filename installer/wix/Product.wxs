@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="Flyfish QuickLook Win"
+    Manufacturer="Flyfish"
+    Version="0.1.0"
+    UpgradeCode="6abf75ad-0df4-4eb5-8466-9d47b884f2f3"
+    Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Flyfish QuickLook Win is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="Main" Title="Flyfish QuickLook Win" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <StandardDirectory Id="ProgramFilesFolder">
+      <Directory Id="INSTALLFOLDER" Name="Flyfish QuickLook Win" />
+    </StandardDirectory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Component>
+        <File Source="$(var.BuildOutput)\FlyfishQuickLookWin.exe" />
+      </Component>
+      <Component>
+        <Files Include="$(var.BuildOutput)\viewer-assets\**" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

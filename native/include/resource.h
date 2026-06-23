@@ -1,0 +1,9 @@
+#pragma once
+
+#define ID_TRAY_OPEN 1001
+#define ID_TRAY_PAUSE 1002
+#define ID_TRAY_STARTUP 1003
+#define ID_TRAY_EXIT 1004
+
+#define WM_FLYFISH_TRAY (WM_APP + 10)
+#define WM_FLYFISH_SELECTION_TIMER (WM_APP + 11)

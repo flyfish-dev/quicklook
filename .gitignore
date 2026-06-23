@@ -1,0 +1,7 @@
+build/
+.deps/
+viewer-assets/dist/
+viewer-assets/node_modules/
+*.user
+*.suo
+.DS_Store
