@@ -84,8 +84,10 @@ void PreviewWindow::position_near_foreground() {
   HMONITOR monitor = MonitorFromWindow(foreground ? foreground : hwnd_, MONITOR_DEFAULTTONEAREST);
   MONITORINFO info{sizeof(info)};
   GetMonitorInfoW(monitor, &info);
-  const int width = std::min(1120, info.rcWork.right - info.rcWork.left - 120);
-  const int height = std::min(760, info.rcWork.bottom - info.rcWork.top - 100);
+  const int work_width = static_cast<int>(info.rcWork.right - info.rcWork.left);
+  const int work_height = static_cast<int>(info.rcWork.bottom - info.rcWork.top);
+  const int width = std::min(1120, work_width - 120);
+  const int height = std::min(760, work_height - 100);
   const int x = info.rcWork.left + ((info.rcWork.right - info.rcWork.left) - width) / 2;
   const int y = info.rcWork.top + ((info.rcWork.bottom - info.rcWork.top) - height) / 2;
   SetWindowPos(hwnd_, HWND_TOPMOST, x, y, width, height, SWP_NOACTIVATE);

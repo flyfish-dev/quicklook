@@ -1,5 +1,8 @@
 #include "explorer_selection.h"
 
+#include <Unknwn.h>
+#include <oaidl.h>
+#include <oleauto.h>
 #include <exdisp.h>
 #include <shldisp.h>
 #include <shlobj.h>
